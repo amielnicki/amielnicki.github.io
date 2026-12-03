@@ -53,6 +53,34 @@
     vids.forEach(v => vio.observe(v));
   }
 
+  // Fotos que aparecen siguiendo el mouse (como el componente de Framer:
+  // 5 fotos en orden, una cada ~163px de recorrido, visibles medio segundo)
+  const desk = window.matchMedia('(min-width: 1200px) and (hover: hover)');
+  document.querySelectorAll('[data-trail]').forEach(box => {
+    const imgs = box.dataset.trail.split(',');
+    let layer = null, last = null, idx = 0, loaded = false;
+    box.addEventListener('pointermove', ev => {
+      if (reduce || !desk.matches) return;
+      if (!loaded) { imgs.forEach(u => { const i = new Image(); i.src = u; }); loaded = true; }
+      if (!layer) { layer = document.createElement('div'); layer.className = 'trail-layer'; box.appendChild(layer); }
+      const r = box.getBoundingClientRect();
+      const x = ev.clientX - r.left, y = ev.clientY - r.top;
+      if (last && Math.hypot(x - last.x, y - last.y) <= 163.4) return;
+      last = { x, y };
+      const d = document.createElement('div');
+      d.className = 'trail-img';
+      d.style.left = (x - 100) + 'px';
+      d.style.top = (y - 125) + 'px';
+      d.style.backgroundImage = 'url("' + imgs[idx] + '")';
+      idx = (idx + 1) % imgs.length;
+      layer.appendChild(d);
+      requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('on')));
+      setTimeout(() => d.classList.remove('on'), 500);
+      setTimeout(() => d.remove(), 1400);
+    });
+    box.addEventListener('pointerleave', () => { last = null; });
+  });
+
   // Filtros de /proyectos
   const filters = document.querySelector('.filters');
   if (filters) {

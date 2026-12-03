@@ -31,7 +31,7 @@ strong{font-weight:600}
 .ul{font-size:var(--small);letter-spacing:-.04em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}
 
 /* HOME */
-.hero{height:100vh;height:100svh;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:59px var(--px) 0}
+.hero{position:relative;height:100vh;height:100svh;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:59px var(--px) 0}
 .hero-name{font-size:7vw;font-weight:500;line-height:1;letter-spacing:-.06em;text-transform:uppercase;margin:0;white-space:nowrap}
 .spark{font-size:15px;font-weight:500;margin-top:20px;line-height:1.2}
 .hero-role{font-size:var(--small);letter-spacing:-.04em;text-transform:uppercase;margin-top:20px}
@@ -57,6 +57,14 @@ strong{font-weight:600}
 .star{position:absolute;top:-19px;left:-19px;z-index:1;width:38px;height:38px;overflow:visible}
 .star path{fill:var(--bg);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
 .about-band .star path{fill:var(--dark);stroke:#fff}
+
+/* FOTOS QUE SIGUEN AL MOUSE (solo compu) */
+.trail-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.trail-img{position:absolute;width:200px;height:250px;background-size:cover;background-position:center;opacity:0;transform:scale(.8);filter:blur(10px);transition:opacity .35s cubic-bezier(.22,.9,.3,1),transform .35s cubic-bezier(.22,.9,.3,1),filter .35s cubic-bezier(.22,.9,.3,1);will-change:transform,opacity,filter}
+.trail-img.on{opacity:1;transform:none;filter:none}
+.contact-page{position:relative}
+.trail-area{position:absolute;left:var(--px);top:382px;width:486px;height:425px;z-index:2}
+.show-m{display:none}
 
 /* PÁGINAS INTERNAS */
 .page{padding:160px var(--px) 100px}
@@ -123,27 +131,33 @@ strong{font-weight:600}
 .js .stagger.in li{opacity:1}
 @media (prefers-reduced-motion:reduce){.js .split .ch,.js .fade,.js .stagger li{opacity:1;filter:none;transform:none;transition:none}}
 
-/* TABLET */
+/* TABLET (como en Framer: 810–1199) */
 @media (max-width:1199px){
- :root{--h1:56px;--h2:40px}
+ :root{--h1:64px;--h2:40px}
+ .hero-name{font-size:12.2vw;white-space:normal}
  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
- .about-grid{grid-template-columns:240fr 520fr 40fr 300fr}
+ .about-grid{grid-template-columns:190fr 384fr 40fr 206fr}
+ .trail-area{display:none}
 }
-/* MOBILE */
+@media (hover:none){.trail-area{display:none}}
+/* CELULAR (menos de 810) */
 @media (max-width:809px){
- :root{--px:20px;--h1:40px;--h2:32px;--body:16px;--small:14px}
+ :root{--px:20px;--h1:48px;--h2:32px}
  .nav{grid-template-columns:1fr auto}
  .nav .links,.nav .lang{display:none}
  .menu-btn{display:block}
- .hero-name{font-size:14vw;white-space:normal}
- .grid2,.grid3{grid-template-columns:minmax(0,1fr);gap:40px}
- .info,.contact-grid{grid-template-columns:minmax(0,1fr);gap:40px}
- .info{margin-top:60px}
- .about-grid{grid-template-columns:minmax(0,1fr);row-gap:8px}
+ .hero-name{font-size:14.36vw}
+ .hide-m{display:none}
+ .show-m{display:inline-block;margin-top:32px}
+ .grid2,.grid3{grid-template-columns:minmax(0,1fr);gap:60px}
+ .info,.contact-grid{grid-template-columns:minmax(0,1fr);gap:60px}
+ .info{margin-top:80px}
+ .about-grid{grid-template-columns:minmax(0,1fr);row-gap:4px}
  .about-h,.about-label,.about-text,.about-band .about-photo{grid-column:1;grid-row:auto}
- .about-text{margin-bottom:24px}
- .about-band .about-photo{margin-top:24px}
- .about-name{font-size:12vw}
+ .about-h{margin-bottom:36px}
+ .about-label{max-width:35%}
+ .about-text{max-width:70%;margin-bottom:36px}
+ .about-name{font-size:14.36vw}
  .about-page{grid-template-columns:minmax(0,1fr);gap:48px;margin-top:60px}
  .about-page .about-photo{grid-column:1}
  .xp-grid{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -151,7 +165,8 @@ strong{font-weight:600}
  .skills-band .label{grid-column:1/-1}
  .row.two{grid-template-columns:minmax(0,1fr)}
  .others{margin-top:100px}
- .foot-row{flex-direction:column}
+ .foot-row{flex-direction:column;gap:40px}
+ .foot-links{gap:22px}
  .contact-page{padding-bottom:160px}
  .star{width:30px;height:30px;top:-15px;left:-10px}
 }
